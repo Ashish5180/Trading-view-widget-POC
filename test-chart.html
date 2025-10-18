@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart Test</title>
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+    <h1>Chart Library Test</h1>
+    <div id="chart" style="width: 800px; height: 400px; border: 2px solid red;"></div>
+    
+    <script>
+        console.log('Testing chart library...');
+        console.log('LightweightCharts:', typeof LightweightCharts);
+        
+        try {
+            const chart = LightweightCharts.createChart(document.getElementById('chart'), {
+                width: 800,
+                height: 400,
+                layout: {
+                    background: { color: '#ffffff' },
+                    textColor: '#333333',
+                },
+            });
+
+            const candlestickSeries = chart.addCandlestickSeries({
+                upColor: '#26a69a',
+                downColor: '#ef5350',
+                borderUpColor: '#26a69a',
+                borderDownColor: '#ef5350',
+                wickUpColor: '#26a69a',
+                wickDownColor: '#ef5350',
+            });
+
+            const testData = [
+                { time: Date.now() / 1000 - 3600, open: 1.16000, high: 1.16200, low: 1.15900, close: 1.16100 },
+                { time: Date.now() / 1000 - 1800, open: 1.16100, high: 1.16300, low: 1.16000, close: 1.16200 },
+                { time: Date.now() / 1000, open: 1.16200, high: 1.16400, low: 1.16100, close: 1.16300 },
+            ];
+
+            console.log('Setting test data:', testData);
+            candlestickSeries.setData(testData);
+            chart.timeScale().fitContent();
+            
+            console.log('Chart created successfully!');
+        } catch (error) {
+            console.error('Error creating chart:', error);
+        }
+    </script>
+</body>
+</html>
